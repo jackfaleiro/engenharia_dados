@@ -1,0 +1,27 @@
+--Quais sao as 5 operadoreas com maior numero de beneficiarios ativos.
+--filtra as linhas para manter apenas as 5 primeiras, de acordo com o ranking
+SELECT
+    NM_RAZAO_SOCIAL,
+    SUM(TOTAL_BENEFICIARIO_ATIVOS) AS TOTAL,
+    RANK() OVER (ORDER BY SUM(TOTAL_BENEFICIARIO_ATIVOS) DESC) AS ORDEM
+FROM gold.tb_fato_beneficiarios_curated
+GROUP BY NM_RAZAO_SOCIAL
+QUALIFY ORDEM <= 5
+ORDER BY TOTAL DESC;
+
+--Qual e a faixa etaria com mais beneficiarios e quantos sao
+SELECT
+    DE_FAIXA_ETARIA,
+    SUM(TOTAL_BENEFICIARIO_ATIVOS) AS TOTAL
+FROM gold.tb_fato_beneficiarios_curated
+GROUP BY DE_FAIXA_ETARIA
+ORDER BY TOTAL DESC
+LIMIT 1;
+
+--Liste de forma descrescente a quantidade de beneficiarios por municipio.
+SELECT
+    NM_MUNICIPIO,
+    SUM(TOTAL_BENEFICIARIO_ATIVOS) AS TOTAL
+FROM gold.tb_fato_beneficiarios_curated
+GROUP BY NM_MUNICIPIO
+ORDER BY TOTAL DESC;
